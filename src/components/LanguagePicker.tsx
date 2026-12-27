@@ -2,8 +2,8 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { useState } from 'react';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
-import Animated, { FadeInDown, SlideInDown } from 'react-native-reanimated';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Animated from 'react-native-reanimated';
+import { riseIn, sheetIn } from '@/theme/motion';import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { getLanguage, LANGUAGES, type Language, type LanguageId } from '@/content/languages';
 import { messageOf } from '@/lib/types';
 import { useProgress, type LanguageSummary } from '@/providers/ProgressProvider';
@@ -82,7 +82,7 @@ export function LanguagePicker() {
       <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
         <Pressable style={styles.backdrop} onPress={() => setOpen(false)}>
           <Animated.View
-            entering={SlideInDown.springify().damping(18)}
+            entering={sheetIn()}
             style={[styles.sheet, { paddingBottom: insets.bottom + 20 }]}
           >
             {/* Absorbs taps so tapping the sheet doesn't close it. */}
@@ -98,7 +98,7 @@ export function LanguagePicker() {
                 const s = summaries[l.id];
                 const selected = l.id === language;
                 return (
-                  <Animated.View key={l.id} entering={FadeInDown.delay(60 + i * 50).springify()}>
+                  <Animated.View key={l.id} entering={riseIn(i)}>
                     <Pressable
                       onPress={() => void choose(l.id)}
                       style={[

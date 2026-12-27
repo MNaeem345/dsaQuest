@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, View } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
+import { riseIn } from '@/theme/motion';
 import { colors, mono, radius } from '@/theme/theme';
 import { AppText } from '../AppText';
 
@@ -13,7 +14,7 @@ export type ChallengeProps<C> = {
 
 export function Prompt({ text }: { text: string }) {
   return (
-    <Animated.View entering={FadeInDown.springify()}>
+    <Animated.View entering={riseIn(0)}>
       <AppText weight="bold" size={22}>
         {text}
       </AppText>
@@ -23,7 +24,7 @@ export function Prompt({ text }: { text: string }) {
 
 export function CodeBlock({ code }: { code: string }) {
   return (
-    <Animated.View entering={FadeInDown.delay(80).springify()} style={styles.code}>
+    <Animated.View entering={riseIn(1)} style={styles.code}>
       <AppText style={styles.codeText}>{code}</AppText>
     </Animated.View>
   );
@@ -43,7 +44,7 @@ export function OptionTile({
   monospace?: boolean;
 }) {
   return (
-    <Animated.View entering={FadeInDown.delay(120 + index * 60).springify()}>
+    <Animated.View entering={riseIn(index + 2)}>
       <Pressable
         onPress={onPress}
         accessibilityRole="button"

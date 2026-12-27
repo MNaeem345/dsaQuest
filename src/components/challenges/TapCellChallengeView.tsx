@@ -1,7 +1,8 @@
 import * as Haptics from 'expo-haptics';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import Animated, { ZoomIn } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
+import { popIn } from '@/theme/motion';
 import type { TapCellChallenge } from '@/content/types';
 import { colors, mono, radius } from '@/theme/theme';
 import { AppText } from '../AppText';
@@ -16,7 +17,7 @@ export function TapCellChallengeView({ challenge, onResult, locked }: ChallengeP
       <Prompt text={challenge.prompt} />
       <View style={styles.row}>
         {challenge.cells.map((value, i) => (
-          <Animated.View key={i} entering={ZoomIn.delay(100 + i * 50).springify()} style={styles.cellWrap}>
+          <Animated.View key={i} entering={popIn(i)} style={styles.cellWrap}>
             <Pressable
               onPress={() => {
                 if (locked) return;

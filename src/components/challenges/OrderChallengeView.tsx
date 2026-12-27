@@ -1,7 +1,8 @@
 import * as Haptics from 'expo-haptics';
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, LinearTransition } from 'react-native-reanimated';
+import Animated, { FadeIn } from 'react-native-reanimated';
+import { smoothLayout } from '@/theme/motion';
 import type { OrderChallenge } from '@/content/types';
 import { colors, mono, radius } from '@/theme/theme';
 import { shuffleUnsorted } from '@/utils/shuffle';
@@ -43,7 +44,7 @@ export function OrderChallengeView({ challenge, onResult, locked }: ChallengePro
           </AppText>
         ) : (
           answer.map((line, i) => (
-            <Animated.View key={line.id} entering={FadeIn} layout={LinearTransition.springify()}>
+            <Animated.View key={line.id} entering={FadeIn} layout={smoothLayout()}>
               <Pressable onPress={() => toggle(line.id)} style={[styles.line, styles.placedLine]}>
                 <AppText size={12} color={colors.textDim} style={styles.lineNo}>
                   {i + 1}
@@ -57,7 +58,7 @@ export function OrderChallengeView({ challenge, onResult, locked }: ChallengePro
 
       <View style={{ gap: 8 }}>
         {pool.map((line) => (
-          <Animated.View key={line.id} entering={FadeIn} layout={LinearTransition.springify()}>
+          <Animated.View key={line.id} entering={FadeIn} layout={smoothLayout()}>
             <Pressable onPress={() => toggle(line.id)} style={styles.line}>
               <AppText style={styles.code}>{line.text}</AppText>
             </Pressable>

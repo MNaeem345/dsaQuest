@@ -3,7 +3,8 @@ import * as Haptics from 'expo-haptics';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View, type ViewStyle } from 'react-native';
-import Animated, { SlideInDown, SlideOutDown } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
+import { sheetIn, sheetOut } from '@/theme/motion';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '@/components/AppText';
 import { ChallengeRenderer } from '@/components/challenges/ChallengeRenderer';
@@ -152,8 +153,8 @@ export default function LessonScreen() {
 
       {feedback ? (
         <Animated.View
-          entering={SlideInDown.springify().damping(18)}
-          exiting={SlideOutDown}
+          entering={sheetIn()}
+          exiting={sheetOut()}
           style={[
             styles.feedback,
             { paddingBottom: insets.bottom + 16 },

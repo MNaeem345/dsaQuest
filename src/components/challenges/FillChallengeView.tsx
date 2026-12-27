@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
+import { riseIn } from '@/theme/motion';
 import type { FillChallenge } from '@/content/types';
 import { colors, mono, radius } from '@/theme/theme';
 import { shuffle } from '@/utils/shuffle';
@@ -17,7 +18,7 @@ export function FillChallengeView({ challenge, onResult, locked }: ChallengeProp
     <View style={{ flex: 1, gap: 16 }}>
       <Prompt text={challenge.prompt} />
 
-      <Animated.View entering={FadeInDown.delay(80).springify()} style={shared.code}>
+      <Animated.View entering={riseIn(1)} style={shared.code}>
         <AppText style={shared.codeText}>
           {before}
           <AppText style={[shared.codeText, styles.blank, selected ? styles.blankFilled : null]}>
@@ -29,7 +30,7 @@ export function FillChallengeView({ challenge, onResult, locked }: ChallengeProp
 
       <View style={styles.chips}>
         {options.map((option, i) => (
-          <Animated.View key={option} entering={FadeInDown.delay(140 + i * 60).springify()}>
+          <Animated.View key={option} entering={riseIn(i + 2)}>
             <Pressable
               onPress={() => !locked && setSelected(option)}
               style={[styles.chip, selected === option && styles.chipSelected]}
